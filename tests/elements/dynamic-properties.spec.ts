@@ -1,20 +1,20 @@
-import { test } from "../../fixtures/ElementsFixtures";
+import { test } from "../../fixtures/AppFixtures";
 
 test.describe("Dynamic Properties Functionality", () => {
-  test.beforeEach(async ({ dynamicPropertiesPage }) => {
-    await dynamicPropertiesPage.verifyBaseComponents();
-  });
-  test("Button becomes enabled after 5 seconds", async ({
-    dynamicPropertiesPage,
-  }) => {
-    await dynamicPropertiesPage.verifyButtonBecomesEnabled();
+  test.beforeEach(async ({ app }) => {
+    await app.elementsNavigationService.openDynamicPropertiesPage();
+    await app.dynamicPropertiesPage.verifyBaseComponents();
   });
 
-  test("Button color changes", async ({ dynamicPropertiesPage }) => {
-    await dynamicPropertiesPage.verifyButtonColorChange();
+  test("Button becomes enabled after 5 seconds", async ({ app }) => {
+    await app.dynamicPropertiesPage.verifyButtonBecomesEnabled();
   });
 
-  test("Button appears after 5 seconds", async ({ dynamicPropertiesPage }) => {
-    await dynamicPropertiesPage.verifyButtonAppears();
+  test("Button color changes", async ({ app }) => {
+    await app.dynamicPropertiesPage.verifyButtonColorChange();
+  });
+
+  test("Button appears after 5 seconds", async ({ app }) => {
+    await app.dynamicPropertiesPage.verifyButtonAppears();
   });
 });

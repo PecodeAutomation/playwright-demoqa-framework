@@ -1,33 +1,33 @@
-import { test } from "../../fixtures/WidgetsFixtures";
+import { test } from "../../fixtures/AppFixtures";
 
 test.describe("Menu Functionality", () => {
-  test.beforeEach(async ({ menuPage }) => {
-    await menuPage.verifyBaseComponents();
-  });
-  test("Should display all menu items", async ({ menuPage }) => {
-    await menuPage.verifyMainItemsVisible();
+  test.beforeEach(async ({ app }) => {
+    await app.widgetsNavigationService.openMenu();
+    await app.menuPage.verifyBaseComponents();
   });
 
-  test("Should show SUB SUB LIST when hovering Main Item 2", async ({
-    menuPage,
-  }) => {
-    await menuPage.verifySubMenuAppears();
+  test("Should display all menu items", async ({ app }) => {
+    await app.menuPage.verifyMainItemsVisible();
   });
 
-  test("Should hide SUB SUB LIST when not hovering", async ({ menuPage }) => {
-    await menuPage.verifySubMenuAppears();
-    await menuPage.verifySubMenuDisappears();
+  test("Should show SUB SUB LIST when hovering Main Item 2", async ({ app }) => {
+    await app.menuPage.verifySubMenuAppears();
   });
 
-  test("Only Main Item 2 should have submenu", async ({ menuPage }) => {
-    await menuPage.verifyOnlyMainItem2HasSubmenu();
+  test("Should hide SUB SUB LIST when not hovering", async ({ app }) => {
+    await app.menuPage.verifySubMenuAppears();
+    await app.menuPage.verifySubMenuDisappears();
   });
 
-  test("Main Item 1 should not have submenu", async ({ menuPage }) => {
-    await menuPage.verifyNoSubMenuForMainItem1();
+  test("Only Main Item 2 should have submenu", async ({ app }) => {
+    await app.menuPage.verifyOnlyMainItem2HasSubmenu();
   });
 
-  test("Main Item 3 should not have submenu", async ({ menuPage }) => {
-    await menuPage.verifyNoSubMenuForMainItem3();
+  test("Main Item 1 should not have submenu", async ({ app }) => {
+    await app.menuPage.verifyNoSubMenuForMainItem1();
+  });
+
+  test("Main Item 3 should not have submenu", async ({ app }) => {
+    await app.menuPage.verifyNoSubMenuForMainItem3();
   });
 });

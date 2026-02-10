@@ -1,28 +1,30 @@
-import { test } from "../../fixtures/ElementsFixtures";
+import { test } from "../../fixtures/AppFixtures";
 
 test.describe("Buttons Functionality", () => {
-  test.beforeEach(async ({ buttonsPage }) => {
-    await buttonsPage.verifyBaseComponents();
-  });
-  test("Double Click Button", async ({ buttonsPage }) => {
-    await buttonsPage.doubleClickButtonAction();
-    await buttonsPage.verifyDoubleClick();
+  test.beforeEach(async ({ app }) => {
+    await app.elementsNavigationService.openButtons();
+    await app.buttonsPage.verifyBaseComponents();
   });
 
-  test("Right Click Button", async ({ buttonsPage }) => {
-    await buttonsPage.rightClickButtonAction();
-    await buttonsPage.verifyRightClick();
+  test("Double Click Button", async ({ app }) => {
+    await app.buttonsPage.doubleClickButtonAction();
+    await app.buttonsPage.verifyDoubleClick();
   });
 
-  test("Simple Click Button", async ({ buttonsPage }) => {
-    await buttonsPage.simpleClickButtonAction();
-    await buttonsPage.verifyDynamicClick();
+  test("Right Click Button", async ({ app }) => {
+    await app.buttonsPage.rightClickButtonAction();
+    await app.buttonsPage.verifyRightClick();
   });
 
-  test("All buttons in one flow", async ({ buttonsPage }) => {
-    await buttonsPage.doubleClickButtonAction();
-    await buttonsPage.rightClickButtonAction();
-    await buttonsPage.simpleClickButtonAction();
-    await buttonsPage.verifyAllButtonsActions();
+  test("Simple Click Button", async ({ app }) => {
+    await app.buttonsPage.simpleClickButtonAction();
+    await app.buttonsPage.verifyDynamicClick();
+  });
+
+  test("All buttons in one flow", async ({ app }) => {
+    await app.buttonsPage.doubleClickButtonAction();
+    await app.buttonsPage.rightClickButtonAction();
+    await app.buttonsPage.simpleClickButtonAction();
+    await app.buttonsPage.verifyAllButtonsActions();
   });
 });

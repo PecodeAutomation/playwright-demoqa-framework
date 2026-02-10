@@ -1,19 +1,21 @@
 import { FILES } from "../../constants/common";
-import { test } from "../../fixtures/ElementsFixtures";
+import { test } from "../../fixtures/AppFixtures";
 
 test.describe("Upload and Download Functionality", () => {
-  test.beforeEach(async ({ uploadDownloadPage }) => {
-    await uploadDownloadPage.verifyBaseComponents();
-  });
-  test.afterEach(async ({ uploadDownloadPage }) => {
-    await uploadDownloadPage.clearDownloads();
+  test.beforeEach(async ({ app }) => {
+    await app.elementsNavigationService.openUploadDownloadPage();
+    await app.uploadDownloadPage.verifyBaseComponents();
   });
 
-  test("Upload test file", async ({ uploadDownloadPage }) => {
-    await uploadDownloadPage.uploadTestFile(FILES.uploadFile);
+  test.afterEach(async ({ app }) => {
+    await app.uploadDownloadPage.clearDownloads();
   });
 
-  test("Download and verify file", async ({ uploadDownloadPage }) => {
-    await uploadDownloadPage.verifyDownloadedFile(FILES.downloadFile);
+  test("Upload test file", async ({ app }) => {
+    await app.uploadDownloadPage.uploadTestFile(FILES.uploadFile);
+  });
+
+  test("Download and verify file", async ({ app }) => {
+    await app.uploadDownloadPage.verifyDownloadedFile(FILES.downloadFile);
   });
 });

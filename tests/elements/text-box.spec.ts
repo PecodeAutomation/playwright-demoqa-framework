@@ -1,11 +1,13 @@
-import { test } from "../../fixtures/ElementsFixtures";
+import { test } from "../../fixtures/AppFixtures";
 import { UserDataFactory } from "../../fixtures/UserDataFactory";
 
 test.describe("Textbox Functionality", () => {
-  test.beforeEach(async ({ textBoxPage }) => {
-    await textBoxPage.verifyBaseComponents();
+  test.beforeEach(async ({ app }) => {
+    await app.elementsNavigationService.openTextBox();
+    await app.textBoxPage.verifyBaseComponents();
   });
-  test("Positive: Submit with positive data", async ({ textBoxPage }) => {
+
+  test("Positive: Submit with positive data", async ({ app }) => {
     const validUser = UserDataFactory.getRandomUser();
     const formData = {
       fullName: `${validUser.firstName} ${validUser.lastName}`,
@@ -14,32 +16,29 @@ test.describe("Textbox Functionality", () => {
       permanentAddress: validUser.address!,
     };
 
-    await textBoxPage.formComponent.fillFullName(formData.fullName);
-    await textBoxPage.formComponent.fillEmail(formData.email);
-    await textBoxPage.formComponent.fillCurrentAddress(formData.currentAddress);
-    await textBoxPage.formComponent.fillPermanentAddress(
-      formData.permanentAddress
-    );
-    await textBoxPage.formComponent.clickSubmit();
-    await textBoxPage.verifyData(formData);
+    await app.textBoxPage.formComponent.fillFullName(formData.fullName);
+    await app.textBoxPage.formComponent.fillEmail(formData.email);
+    await app.textBoxPage.formComponent.fillCurrentAddress(formData.currentAddress);
+    await app.textBoxPage.formComponent.fillPermanentAddress(formData.permanentAddress);
+    await app.textBoxPage.formComponent.clickSubmit();
+    await app.textBoxPage.verifyData(formData);
   });
 
-  test("Negative: Submit with invalid email", async ({ textBoxPage }) => {
+  test("Negative: Submit with invalid email", async ({ app }) => {
     const invalidUser = UserDataFactory.getInvalidUser();
 
-    await textBoxPage.formComponent.fillEmail(invalidUser.email);
-    await textBoxPage.formComponent.clickSubmit();
-
-    await textBoxPage.formComponent.verifyEmailError();
+    await app.textBoxPage.formComponent.fillEmail(invalidUser.email);
+    await app.textBoxPage.formComponent.clickSubmit();
+    await app.textBoxPage.formComponent.verifyEmailError();
   });
 
   //XXX: Skipped due to validation implementation missing
-  test.skip("Negative: Submit empty form", async ({ textBoxPage }) => {
-    await textBoxPage.formComponent.clickSubmit();
-    await textBoxPage.formComponent.expectFieldsHighlighted();
+  test.skip("Negative: Submit empty form", async ({ app }) => {
+    await app.textBoxPage.formComponent.clickSubmit();
+    await app.textBoxPage.formComponent.expectFieldsHighlighted();
   });
 
-  test("Boundary: Maximum length for fields", async ({ textBoxPage }) => {
+  test("Boundary: Maximum length for fields", async ({ app }) => {
     const allowedLengthString = "A".repeat(1000);
     const formData = {
       fullName: allowedLengthString,
@@ -48,13 +47,11 @@ test.describe("Textbox Functionality", () => {
       permanentAddress: allowedLengthString,
     };
 
-    await textBoxPage.formComponent.fillFullName(formData.fullName);
-    await textBoxPage.formComponent.fillEmail(formData.email);
-    await textBoxPage.formComponent.fillCurrentAddress(formData.currentAddress);
-    await textBoxPage.formComponent.fillPermanentAddress(
-      formData.permanentAddress
-    );
-    await textBoxPage.formComponent.clickSubmit();
-    await textBoxPage.verifyData(formData);
+    await app.textBoxPage.formComponent.fillFullName(formData.fullName);
+    await app.textBoxPage.formComponent.fillEmail(formData.email);
+    await app.textBoxPage.formComponent.fillCurrentAddress(formData.currentAddress);
+    await app.textBoxPage.formComponent.fillPermanentAddress(formData.permanentAddress);
+    await app.textBoxPage.formComponent.clickSubmit();
+    await app.textBoxPage.verifyData(formData);
   });
 });

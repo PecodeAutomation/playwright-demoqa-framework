@@ -1,20 +1,20 @@
-import { test } from "../../fixtures/AlertsFrameWindowsFixtures";
+import { test } from "../../fixtures/AppFixtures";
 
 test.describe("Nested Frames Functionality", () => {
-  test.beforeEach(async ({ nestedFramesPage }) => {
-    await nestedFramesPage.verifyBaseComponents();
-  });
-  test("Parent frame contains correct content", async ({
-    nestedFramesPage,
-  }) => {
-    await nestedFramesPage.verifyParentFrameContent();
+  test.beforeEach(async ({ app }) => {
+    await app.alertsFrameWindowsNavigationService.openNestedFrames();
+    await app.nestedFramesPage.verifyBaseComponents();
   });
 
-  test("Child frame contains correct content", async ({ nestedFramesPage }) => {
-    await nestedFramesPage.verifyChildFrameContent();
+  test("Parent frame contains correct content", async ({ app }) => {
+    await app.nestedFramesPage.verifyParentFrameContent();
   });
 
-  test("Full frames hierarchy verification", async ({ nestedFramesPage }) => {
-    await nestedFramesPage.verifyFullHierarchy();
+  test("Child frame contains correct content", async ({ app }) => {
+    await app.nestedFramesPage.verifyChildFrameContent();
+  });
+
+  test("Full frames hierarchy verification", async ({ app }) => {
+    await app.nestedFramesPage.verifyFullHierarchy();
   });
 });

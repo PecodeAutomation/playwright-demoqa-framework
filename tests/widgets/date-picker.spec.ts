@@ -1,23 +1,25 @@
-import { test } from "../../fixtures/WidgetsFixtures";
+import { test } from "../../fixtures/AppFixtures";
 import { MONTHS } from "../../constants/datePicker";
 import { getFormattedDate, roundTimeToNearest } from "../../utils/dateHelper";
 
 test.describe("Date Picker Functionality", () => {
-  test.beforeEach(async ({ datePickerPage }) => {
-    await datePickerPage.verifyBaseComponents();
+  test.beforeEach(async ({ app }) => {
+    await app.widgetsNavigationService.openDatePicker();
+    await app.datePickerPage.verifyBaseComponents();
   });
-  test("Verify today's date selection", async ({ datePickerPage }) => {
+
+  test("Verify today's date selection", async ({ app }) => {
     const today = new Date();
     const day = today.getDate();
     const month = MONTHS[today.getMonth()];
     const year = today.getFullYear().toString();
     const expectedDate = getFormattedDate(today, "simple");
 
-    await datePickerPage.selectSimpleDate(day, month, year);
-    await datePickerPage.verifySimpleDate(expectedDate);
+    await app.datePickerPage.selectSimpleDate(day, month, year);
+    await app.datePickerPage.verifySimpleDate(expectedDate);
   });
 
-  test("Verify future date selection", async ({ datePickerPage }) => {
+  test("Verify future date selection", async ({ app }) => {
     const futureDate = new Date();
     futureDate.setDate(futureDate.getDate() + 7);
     const day = futureDate.getDate();
@@ -25,25 +27,25 @@ test.describe("Date Picker Functionality", () => {
     const year = futureDate.getFullYear().toString();
     const expectedDate = getFormattedDate(futureDate, "simple");
 
-    await datePickerPage.selectSimpleDate(day, month, year);
-    await datePickerPage.verifySimpleDate(expectedDate);
+    await app.datePickerPage.selectSimpleDate(day, month, year);
+    await app.datePickerPage.verifySimpleDate(expectedDate);
   });
 
-  test("Verify current datetime selection", async ({ datePickerPage }) => {
+  test("Verify current datetime selection", async ({ app }) => {
     const now = new Date();
     const datePart = `${MONTHS[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
     const expectedTime = roundTimeToNearest(now);
     const expectedDateTime = `${datePart} ${expectedTime}`;
 
-    await datePickerPage.selectDateTimeWithTime(
+    await app.datePickerPage.selectDateTimeWithTime(
       datePart,
       now.getHours(),
       now.getMinutes()
     );
-    await datePickerPage.verifyDateTime(expectedDateTime);
+    await app.datePickerPage.verifyDateTime(expectedDateTime);
   });
 
-  test("Verify future datetime selection", async ({ datePickerPage }) => {
+  test("Verify future datetime selection", async ({ app }) => {
     const futureTime = new Date();
     futureTime.setHours(futureTime.getHours() + 2);
 
@@ -51,15 +53,15 @@ test.describe("Date Picker Functionality", () => {
     const roundedTime = roundTimeToNearest(futureTime);
     const expectedDateTime = `${datePart} ${roundedTime}`;
 
-    await datePickerPage.selectDateTimeWithTime(
+    await app.datePickerPage.selectDateTimeWithTime(
       datePart,
       futureTime.getHours(),
       futureTime.getMinutes()
     );
-    await datePickerPage.verifyDateTime(expectedDateTime);
+    await app.datePickerPage.verifyDateTime(expectedDateTime);
   });
 
-  test("Verify past datetime selection", async ({ datePickerPage }) => {
+  test("Verify past datetime selection", async ({ app }) => {
     const pastTime = new Date();
     pastTime.setHours(pastTime.getHours() - 2);
 
@@ -67,11 +69,11 @@ test.describe("Date Picker Functionality", () => {
     const roundedTime = roundTimeToNearest(pastTime);
     const expectedDateTime = `${datePart} ${roundedTime}`;
 
-    await datePickerPage.selectDateTimeWithTime(
+    await app.datePickerPage.selectDateTimeWithTime(
       datePart,
       pastTime.getHours(),
       pastTime.getMinutes()
     );
-    await datePickerPage.verifyDateTime(expectedDateTime);
+    await app.datePickerPage.verifyDateTime(expectedDateTime);
   });
 });

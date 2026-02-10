@@ -1,18 +1,20 @@
-import { test } from "../../fixtures/AlertsFrameWindowsFixtures";
+import { test } from "../../fixtures/AppFixtures";
 
 test.describe("Modal Dialogs Functionality", () => {
-  test.beforeEach(async ({ modalDialogsPage }) => {
-    await modalDialogsPage.verifyBaseComponents();
-  });
-  test("Small modal workflow", async ({ modalDialogsPage }) => {
-    await modalDialogsPage.verifySmallModal();
+  test.beforeEach(async ({ app }) => {
+    await app.alertsFrameWindowsNavigationService.openModalDialogs();
+    await app.modalDialogsPage.verifyBaseComponents();
   });
 
-  test("Large modal workflow", async ({ modalDialogsPage }) => {
-    await modalDialogsPage.verifyLargeModal();
+  test("Small modal workflow", async ({ app }) => {
+    await app.modalDialogsPage.verifySmallModal();
   });
 
-  test("All modals workflow", async ({ modalDialogsPage }) => {
-    await modalDialogsPage.verifyAllModalsWorkflow();
+  test("Large modal workflow", async ({ app }) => {
+    await app.modalDialogsPage.verifyLargeModal();
+  });
+
+  test("All modals workflow", async ({ app }) => {
+    await app.modalDialogsPage.verifyAllModalsWorkflow();
   });
 });

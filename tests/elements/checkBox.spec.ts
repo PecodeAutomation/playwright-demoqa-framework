@@ -1,48 +1,40 @@
-import { test } from "../../fixtures/ElementsFixtures";
+import { test } from "../../fixtures/AppFixtures";
 import { Checkbox } from "../../types/elements";
 import { CheckboxState } from "../../constants/elements";
 
 test.describe("Checkbox Functionality", () => {
-  test.beforeEach(async ({ checkBoxPage }) => {
-    await checkBoxPage.verifyBaseComponents();
-  });
-  test("Select Home checkbox and verify", async ({ checkBoxPage }) => {
-    await checkBoxPage.expandAll();
-    await checkBoxPage.toggleCheckbox(Checkbox.HOME, CheckboxState.UNCHECKED);
-    await checkBoxPage.verifySelectedItems(["home"]);
+  test.beforeEach(async ({ app }) => {
+    await app.elementsNavigationService.openCheckBox();
+    await app.checkBoxPage.verifyBaseComponents();
   });
 
-  test("Select nested checkboxes", async ({ checkBoxPage }) => {
-    await checkBoxPage.expandAll();
-    await checkBoxPage.checkItem(Checkbox.HOME);
-    await checkBoxPage.expandItem("desktop");
-    await checkBoxPage.toggleCheckbox(
-      Checkbox.DESKTOP,
-      CheckboxState.UNCHECKED
-    );
-    await checkBoxPage.toggleCheckbox(Checkbox.NOTES, CheckboxState.UNCHECKED);
-    await checkBoxPage.verifySelectedItems(["desktop", "notes"]);
+  test("Select Home checkbox and verify", async ({ app }) => {
+    await app.checkBoxPage.expandAll();
+    await app.checkBoxPage.toggleCheckbox(Checkbox.HOME, CheckboxState.UNCHECKED);
+    await app.checkBoxPage.verifySelectedItems(["home"]);
   });
 
-  test("Toggle checkbox state", async ({ checkBoxPage }) => {
-    await checkBoxPage.expandAll();
-    await checkBoxPage.verifyCheckboxToggled(
-      Checkbox.DESKTOP,
-      CheckboxState.CHECKED
-    );
+  test("Select nested checkboxes", async ({ app }) => {
+    await app.checkBoxPage.expandAll();
+    await app.checkBoxPage.checkItem(Checkbox.HOME);
+    await app.checkBoxPage.expandItem("desktop");
+    await app.checkBoxPage.toggleCheckbox(Checkbox.DESKTOP, CheckboxState.UNCHECKED);
+    await app.checkBoxPage.toggleCheckbox(Checkbox.NOTES, CheckboxState.UNCHECKED);
+    await app.checkBoxPage.verifySelectedItems(["desktop", "notes"]);
   });
 
-  test("Select multiple items", async ({ checkBoxPage }) => {
-    await checkBoxPage.expandAll();
-    await checkBoxPage.checkItems([
+  test("Toggle checkbox state", async ({ app }) => {
+    await app.checkBoxPage.expandAll();
+    await app.checkBoxPage.verifyCheckboxToggled(Checkbox.DESKTOP, CheckboxState.CHECKED);
+  });
+
+  test("Select multiple items", async ({ app }) => {
+    await app.checkBoxPage.expandAll();
+    await app.checkBoxPage.checkItems([
       Checkbox.DESKTOP,
       Checkbox.DOCUMENTS,
       Checkbox.DOWNLOADS,
     ]);
-    await checkBoxPage.verifySelectedItems([
-      "desktop",
-      "documents",
-      "downloads",
-    ]);
+    await app.checkBoxPage.verifySelectedItems(["desktop", "documents", "downloads"]);
   });
 });

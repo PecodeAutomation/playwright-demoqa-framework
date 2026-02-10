@@ -1,41 +1,41 @@
 import { expect } from "@playwright/test";
-import { test } from "../../fixtures/WidgetsFixtures";
+import { test } from "../../fixtures/AppFixtures";
 
 test.describe("Progress Bar Functionality", () => {
-  test.beforeEach(async ({ progressBarPage }) => {
-    await progressBarPage.verifyBaseComponents();
-  });
-  test("Test complete progress from 0% to 100%", async ({
-    progressBarPage,
-  }) => {
-    await progressBarPage.startProgress();
-    await progressBarPage.waitForProgress(100);
-    await progressBarPage.verifyProgressComplete();
+  test.beforeEach(async ({ app }) => {
+    await app.widgetsNavigationService.openProgressBar();
+    await app.progressBarPage.verifyBaseComponents();
   });
 
-  test("Test stop and resume progress", async ({ progressBarPage }) => {
-    await progressBarPage.startProgress();
-    await progressBarPage.waitForProgress(30);
-    await progressBarPage.stopProgress();
-    const pausedValue = await progressBarPage.getProgressValue();
-
-    await progressBarPage.startProgress();
-    await progressBarPage.waitForProgress(100);
-    await progressBarPage.verifyProgressComplete();
-    await progressBarPage.verifyProgressBetween(pausedValue, 100);
+  test("Test complete progress from 0% to 100%", async ({ app }) => {
+    await app.progressBarPage.startProgress();
+    await app.progressBarPage.waitForProgress(100);
+    await app.progressBarPage.verifyProgressComplete();
   });
 
-  test("Test reset progress", async ({ progressBarPage }) => {
-    await progressBarPage.startProgress();
-    await progressBarPage.waitForProgress(50);
-    await progressBarPage.resetProgress();
-    await progressBarPage.verifyProgressReset();
+  test("Test stop and resume progress", async ({ app }) => {
+    await app.progressBarPage.startProgress();
+    await app.progressBarPage.waitForProgress(30);
+    await app.progressBarPage.stopProgress();
+    const pausedValue = await app.progressBarPage.getProgressValue();
+
+    await app.progressBarPage.startProgress();
+    await app.progressBarPage.waitForProgress(100);
+    await app.progressBarPage.verifyProgressComplete();
+    await app.progressBarPage.verifyProgressBetween(pausedValue, 100);
   });
 
-  test("Test not exceed 100%", async ({ progressBarPage }) => {
-    await progressBarPage.startProgress();
-    await progressBarPage.waitForProgress(100);
-    await progressBarPage.verifyProgressComplete();
-    await expect(progressBarPage.getProgressValue()).resolves.toBe(100);
+  test("Test reset progress", async ({ app }) => {
+    await app.progressBarPage.startProgress();
+    await app.progressBarPage.waitForProgress(50);
+    await app.progressBarPage.resetProgress();
+    await app.progressBarPage.verifyProgressReset();
+  });
+
+  test("Test not exceed 100%", async ({ app }) => {
+    await app.progressBarPage.startProgress();
+    await app.progressBarPage.waitForProgress(100);
+    await app.progressBarPage.verifyProgressComplete();
+    await expect(app.progressBarPage.getProgressValue()).resolves.toBe(100);
   });
 });
